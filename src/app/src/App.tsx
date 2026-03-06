@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
-import { Globe, ZoomIn, ZoomOut, HelpCircle } from "lucide-react";
+import { Globe, ZoomIn, ZoomOut, HelpCircle, Snowflake } from "lucide-react";
+import { SnowOverlay } from "./components/SnowOverlay";
 import { IsometricMap } from "./components/IsometricMap";
 import { ControlPanel } from "./components/ControlPanel";
 import { TileInfo } from "./components/TileInfo";
@@ -270,6 +271,7 @@ function App() {
 
   const [viewState, setViewState] = useState<ViewState | null>(null);
   const [showMinimap, setShowMinimap] = useState(true);
+  const [showSnow, setShowSnow] = useState(false);
 
   // Calculate max zoom for 1:1 pixel ratio when tileConfig is available
   // and update on window resize
@@ -424,6 +426,7 @@ function App() {
 
   return (
     <div className="app">
+      <SnowOverlay enabled={showSnow} />
       <IsometricMap
         tileConfig={tileConfig}
         viewState={viewState}
@@ -437,6 +440,13 @@ function App() {
       <header className="header">
         <h1>Isometric NYC</h1>
         <div className="header-actions">
+          <button
+            className={`icon-button ${showSnow ? "active" : ""}`}
+            onClick={() => setShowSnow(!showSnow)}
+            title={showSnow ? "Hide snow" : "Show snow"}
+          >
+            <Snowflake size={14} />
+          </button>
           <button
             className="icon-button"
             onClick={handleZoomIn}
