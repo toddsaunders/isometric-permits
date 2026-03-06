@@ -15,11 +15,26 @@ export default defineConfig({
         target: 'https://data.cityofnewyork.us',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/permits/, '/resource/rbx6-tga4.json'),
+        headers: { Accept: 'application/json' },
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyReq) => {
+            // Remove browser headers that Socrata may reject
+            proxyReq.removeHeader('cookie');
+            proxyReq.removeHeader('referer');
+          });
+        },
       },
       '/api/jobs': {
         target: 'https://data.cityofnewyork.us',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/jobs/, '/resource/w9ak-ipjd.json'),
+        headers: { Accept: 'application/json' },
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyReq) => {
+            proxyReq.removeHeader('cookie');
+            proxyReq.removeHeader('referer');
+          });
+        },
       },
       // Proxy isometric NYC tiles (DZI xml + tile images) to avoid CORS
       '/dzi': {
